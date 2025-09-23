@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Sai Bhanu Mathurthi — Frontend Developer</title>
-    <meta
+  <meta
       name="description"
       content="Sai Bhanu Mathurthi — Frontend developer (React, Next.js). 3.9+ years building performant, accessible and SEO-friendly web apps."
     />
     <meta property="og:title" content="Sai Bhanu Mathurthi — Frontend Developer"/>
-<meta property="og:description" content="Building performant, accessible web apps with React & Next.js."/>
-<meta property="og:image" content="myprofilepicone.jpg"/>
+    <meta property="og:description" content="Building performant, accessible web apps with React & Next.js."/>
+    <meta property="og:image" content="myprofilepicone.jpg"/>
 
-    <!-- Tailwind CDN (for quick prototyping) -->
+  <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js"></script>
-      <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,15 +23,11 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <style>
+     <style>
       :root {
         --accent: #0ea5e9;
         --accent-2: #0369a1;
         --muted: #64748b;
-      }
-      html,
-      body {
-        height: 100%;
       }
       body {
         font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -39,30 +35,25 @@
         background: #f8fafc;
         color: #0f172a;
       }
-      /* small, tasteful focus ring for accessibility */
       :focus {
         outline: 2px solid rgba(14, 165, 233, 0.2);
         outline-offset: 3px;
       }
-      /* subtle glassy card */
       .card {
         background: linear-gradient(180deg, white, rgba(255, 255, 255, 0.98));
         box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
         border-radius: 12px;
       }
-      /* header shadow when scrolled */
       header.scrolled {
         backdrop-filter: blur(6px);
         box-shadow: 0 6px 30px rgba(2, 6, 23, 0.08);
       }
-      /* project hover */
       .project-card:hover {
         transform: translateY(-6px);
       }
       .project-card {
         transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
       }
-      /* timeline */
       .dot {
         width: 12px;
         height: 12px;
@@ -70,17 +61,30 @@
         background: linear-gradient(135deg, var(--accent), var(--accent-2));
         box-shadow: 0 6px 20px rgba(3, 105, 161, 0.12);
       }
-      /* responsive image utility */
       .portrait {
         width: 130px;
         height: 130px;
         object-fit: cover;
         border-radius: 16px;
+        border: 3px solid transparent;
+        background-image: linear-gradient(white, white), 
+          linear-gradient(135deg, var(--accent), var(--accent-2));
+        background-origin: border-box;
+        background-clip: content-box, border-box;
       }
-      @media (min-width: 1024px) {
-        .container-xl {
-          max-width: 1100px;
-        }
+      .skill-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .skill-card:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.15);
+      }
+      .mobile-slide {
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      .mobile-slide.open {
+        transform: translateX(0);
       }
     </style>
 
@@ -88,61 +92,27 @@
   </head>
   <body class="antialiased">
     <!-- HEADER / NAV -->
-    <header
-      class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-sm"
-    >
-      <div
-        class="mx-auto px-4 py-3 container container-xl flex items-center justify-between"
-      >
+   <header class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-sm">
+      <div class="mx-auto px-4 py-3 container container-xl flex items-center justify-between">
         <a href="#hero" class="flex items-center gap-3 text-slate-900">
-          <div
-            class="h-10 w-10 rounded-md bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center text-white font-semibold"
-          >
-            B
-          </div>
+          <div class="h-10 w-10 rounded-md bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center text-white font-semibold">B</div>
           <div class="hidden sm:block">
             <div class="font-semibold">Sai Bhanu Mathurthi</div>
-            <div class="text-sm text-muted-foreground text-slate-500">
-              Frontend Developer
-            </div>
+            <div class="text-sm text-slate-500">Frontend Developer</div>
           </div>
         </a>
-
-        <nav
-          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700"
-        >
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
           <a href="#about" class="hover:text-sky-600">About</a>
           <a href="#experience" class="hover:text-sky-600">Experience</a>
           <a href="#projects" class="hover:text-sky-600">Projects</a>
           <a href="#skills" class="hover:text-sky-600">Skills</a>
           <a href="#contact" class="hover:text-sky-600">Contact</a>
-        <a href="bhanu-mathurthi-resume.pdf" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white font-medium shadow hover:bg-sky-700 hover:shadow-lg transition duration-300">
-  Download Resume
-</a>
-
-
+          <a href="bhanu-mathurthi-resume.pdf" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white shadow hover:bg-sky-700 transition">Download Resume</a>
         </nav>
-
-        <!-- mobile menu button -->
         <div class="md:hidden">
-          <button
-            id="menu-btn"
-            aria-label="Open menu"
-            class="p-2 rounded-md focus:ring-2 focus:ring-sky-200"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 8h16M4 16h16"
-              />
+          <button id="menu-btn" class="p-2 rounded-md focus:ring-2 focus:ring-sky-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
             </svg>
           </button>
         </div>
@@ -150,41 +120,20 @@
     </header>
 
     <!-- MOBILE NAV (slide-over) -->
-    <div id="mobileNav" class="fixed inset-0 z-40 hidden">
-      <div
-        id="overlay"
-        class="absolute inset-0 bg-black/40"
-        aria-hidden="true"
-      ></div>
-      <aside
-        class="absolute right-0 top-0 w-[78%] max-w-xs h-full bg-white p-6 shadow-lg"
-      >
+   <div id="mobileNav" class="fixed inset-0 z-40 hidden">
+      <div id="overlay" class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+      <aside class="absolute right-0 top-0 w-[78%] max-w-xs h-full bg-white p-6 shadow-lg mobile-slide">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div
-              class="h-10 w-10 rounded-md bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center text-white font-semibold"
-            >
-              B
-            </div>
+            <div class="h-10 w-10 rounded-md bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center text-white font-semibold">B</div>
             <div>
               <div class="font-semibold">Sai Bhanu</div>
               <div class="text-xs text-slate-500">Frontend Developer</div>
             </div>
           </div>
           <button id="close-mobile" class="p-2 rounded-md">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
         </div>
@@ -194,81 +143,41 @@
           <a href="#projects" class="py-2">Projects</a>
           <a href="#skills" class="py-2">Skills</a>
           <a href="#contact" class="py-2">Contact</a>
-          <a
-            href="bhanu-mathurthi-resume.pdf"
-            download
-            class="mt-4 inline-block px-4 py-2 rounded-full bg-sky-600 text-white"
-            >Download Resume</a
-          >
+          <a href="bhanu-mathurthi-resume.pdf" download class="mt-4 inline-block px-4 py-2 rounded-full bg-sky-600 text-white">Download Resume</a>
         </nav>
       </aside>
     </div>
 
     <!-- HERO -->
     <main class="pt-20">
-      <section id="hero" class="py-14 px-4" data-aos="fade-up" data-aos-delay="100">
-        <div
-          class="mx-auto container container-xl grid gap-8 lg:grid-cols-2 items-center"
-        >
-          <div class="order-2 lg:order-1">
-      <p class="text-sm font-medium text-sky-600">
-        Hello — I build delightful web experiences
-      </p>
-      <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
-        Sai Bhanu Mathurthi
-        <span class="block text-base font-medium text-slate-500 mt-2">
-          <span id="typed-text"></span>
-        </span>
-      </h1>
-
-      <p class="mt-6 text-slate-600 max-w-xl">
-        I’m a frontend engineer with 3.9+ years building large-scale OTT and enterprise apps. I focus on fast, accessible, and maintainable UIs — ship features quickly, with high quality.
-      </p>
-
-      <div class="mt-6 flex flex-col sm:flex-row gap-3">
-        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-sky-600 text-white font-medium shadow hover:shadow-md">Hire Me</a>
-        <a href="bhanu-mathurthi-resume.pdf" download class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-slate-200 text-slate-700">Download Resume</a>
-      </div>
-    </div>
-
-          <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div
-              class="card p-5 flex items-center gap-4 lg:gap-6 max-w-md w-full"
-            >
-              <img src="myprofilepicone.jpg" loading="lazy" alt="Sai Bhanu Mathurthi" class="portrait shadow-sm"/>
-
+       <section id="hero" class="py-14 px-4" data-aos="fade-up">
+        <div class="mx-auto container container-xl grid gap-8 lg:grid-cols-2 items-center">
+          <div>
+            <p class="text-sm font-medium text-sky-600">Hello — I craft impactful digital experiences</p>
+            <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+              Sai Bhanu Mathurthi
+              <span class="block text-base font-medium text-slate-500 mt-2">
+                <span id="typed-text"></span>
+              </span>
+            </h1>
+            <p class="mt-6 text-slate-600 max-w-xl">
+              Frontend Developer with 3.9+ years building OTT & enterprise apps. I specialize in <strong>React.js</strong>, <strong>Next.js</strong>, and <strong>performance engineering</strong> — delivering scalable, fast, and user-friendly platforms.
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-sky-600 text-white font-medium shadow hover:shadow-md">Hire Me</a>
+              <a href="bhanu-mathurthi-resume.pdf" download class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-slate-200 text-slate-700">Download Resume</a>
+            </div>
+          </div>
+          <div class="flex justify-center lg:justify-end">
+            <div class="card p-5 flex items-center gap-4 max-w-md">
+              <img src="myprofilepicone.jpg" alt="Sai Bhanu Mathurthi" class="portrait shadow-sm"/>
               <div>
                 <div class="font-semibold text-lg">Sai Bhanu Mathurthi</div>
-                <div class="text-sm text-slate-500 mt-1">
-                  Frontend Developer
-                </div>
-                <div class="mt-3 text-sm text-slate-600">
-                  Specialises in React.js, Next.js, HLS integrations,
-                  Performance and SEO.
-                </div>
+                <div class="text-sm text-slate-500 mt-1">Frontend Developer</div>
+                <div class="mt-3 text-sm text-slate-600">Specialises in React.js, Next.js, HLS integrations, Performance and SEO.</div>
                 <div class="mt-4 flex gap-3">
-                  <a
-                    href="https://www.linkedin.com/in/bhanu-mathurthi"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 text-slate-700"
-                    ><svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path
-                        d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM7.5 8h3.8v2.2h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.7 2.7 4.7 6.1V24h-4v-7.4c0-1.8 0-4.1-2.5-4.1-2.5 0-2.9 2-2.9 4v7.5h-4z"
-                      />
-                    </svg>
-                    LinkedIn</a
-                  >
-                  <a
-                    href="https://github.com/BhanuMathurthi"
-                    target="_blank"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 text-slate-700"
-                    >GitHub</a
-                  >
+                  <a href="https://www.linkedin.com/in/bhanu-mathurthi" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 text-slate-700">LinkedIn</a>
+                  <a href="https://github.com/BhanuMathurthi" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 text-slate-700">GitHub</a>
                 </div>
               </div>
             </div>
@@ -339,64 +248,71 @@
 
           <div class="mt-6 space-y-6">
             <!-- item -->
-            <div
-              class="card p-5 md:p-6 flex flex-col md:flex-row gap-4 items-start"
-            >
-              <div class="flex-shrink-0 flex flex-col items-center gap-3">
-                <div class="dot"></div>
-                <div class="text-xs text-slate-400">2023 - Present</div>
-              </div>
-              <div>
-                <div class="flex items-center gap-3">
-                  <div class="font-semibold text-lg">
-                    Colourmoon Technologies
-                  </div>
-                  <div class="text-sm text-slate-500">· Frontend Developer</div>
-                </div>
-                <div class="mt-2 text-slate-600">
-                  Worked on ETV WIN OTT platform — building the frontend, custom
-                  video player integrations (HLS.js, Video.js), analytics and ad
-                  setups.
-                </div>
-                <ul class="mt-3 list-inside list-disc text-slate-600">
-                  <li>Built reusable components and optimized bundle sizes</li>
-                  <li>
-                    Implemented ad integrations and analytics to measure
-                    engagement
-                  </li>
-                  <li>
-                    Improved performance and responsiveness across devices
-                  </li>
-                </ul>
-              </div>
-            </div>
+<div class="card p-5 md:p-6 flex flex-col md:flex-row gap-4 items-start">
+  <div class="flex-shrink-0 flex flex-col items-center gap-3">
+    <div class="dot"></div>
+    <div class="text-xs text-slate-400">2023 - Present</div>
+  </div>
+  <div>
+    <div class="flex items-center gap-3">
+      <div class="font-semibold text-lg">Colourmoon Technologies</div>
+      <div class="text-sm text-slate-500">· Frontend Developer</div>
+    </div>
+    <div class="mt-2 text-slate-600">
+      Worked on large-scale platforms including the <strong>ETV WIN OTT</strong> application, a modern <strong>Real Estate Web Platform</strong>, and the <strong>Arcadia Suite</strong> energy assessment software — delivering performant, responsive, and secure user experiences.
+    </div>
+    <ul class="mt-3 list-inside list-disc text-slate-600 space-y-2">
+      <!-- ETV WIN -->
+      <li>Developed the entire front-end of the ETV WIN OTT web application using React.js and Redux, ensuring 99.9% uptime and cross-browser compatibility.</li>
+      <li>Built a custom video player integrating HLS.js, Video.js, Plyr-React, and Google IMA SDK for pre-roll, mid-roll, and post-roll ads, boosting ad impressions by 30%.</li>
+      <li>Implemented AES-based custom security for HLS decryption to prevent unauthorized content access.</li>
+      <li>Configured Google Analytics to track engagement, playback, and ad performance for data-driven insights.</li>
+      <li>Collaborated with backend, QA, and DevOps teams for API integration, deployments, and high-performance delivery.</li>
+      <li>Optimized performance by reducing load time 30% and built responsive UI components with Tailwind CSS & Bootstrap.</li>
+
+      <!-- Real Estate Platform -->
+      <li>Developed a modern real estate web platform using Next.js and React.js, delivering responsive pages for property listings, care services, and the ProBuild construction marketplace.</li>
+      <li>Created reusable UI components and interactive elements using Tailwind CSS, Framer Motion, and Swiper.js for smooth animations and engaging carousels.</li>
+      <li>Built the ProCare subscription module, integrating REST APIs to dynamically render plans and user data with real-time responsiveness.</li>
+      <li>Optimized SEO and performance with Next.js SSR while ensuring a consistent experience across devices in collaboration with design and backend teams.</li>
+
+      <!-- Arcadia Suite -->
+      <li>Contributed to <strong>Arcadia Suite</strong>, an advanced energy assessment software developed by the Gulf Organization for Research and Development.</li>
+      <li>Worked on UI and feature development for evaluating district cooling plants and on-site chilled water systems using advanced algorithms.</li>
+      <li>Implemented modules that measure performance based on Seasonal Energy Efficiency Ratio (SEER) and cooling effectiveness, offering energy labels for comparison across facilities.</li>
+      <li>Helped streamline energy assessment workflows by building interfaces that provide insights and operational improvement guidance.</li>
+      <li>Supported projects handling hundreds of thousands of tons of refrigeration capacity and the core system for Arcadia Certification — an independent validation and verification framework.</li>
+    </ul>
+  </div>
+</div>
+
+
 
             <!-- item -->
-            <div
-              class="card p-5 md:p-6 flex flex-col md:flex-row gap-4 items-start"
-            >
-              <div class="flex-shrink-0 flex flex-col items-center gap-3">
-                <div class="dot"></div>
-                <div class="text-xs text-slate-400">2021 - 2023</div>
-              </div>
-              <div>
-                <div class="flex items-center gap-3">
-                  <div class="font-semibold text-lg">Revidd</div>
-                  <div class="text-sm text-slate-500">· Frontend Developer</div>
-                </div>
-                <div class="mt-2 text-slate-600">
-                  Worked on a secure Video Knowledge Management Platform —
-                  shipping UI features from Figma using Material UI and
-                  Tailwind.
-                </div>
-                <ul class="mt-3 list-inside list-disc text-slate-600">
-                  <li>
-                    Implemented UI/UX improvements and unit tests with Jest
-                  </li>
-                  <li>Collaborated with backend teams to design robust APIs</li>
-                </ul>
-              </div>
-            </div>
+           <div class="card p-5 md:p-6 flex flex-col md:flex-row gap-4 items-start">
+  <div class="flex-shrink-0 flex flex-col items-center gap-3">
+    <div class="dot"></div>
+    <div class="text-xs text-slate-400">2021 - 2023</div>
+  </div>
+  <div>
+    <div class="flex items-center gap-3">
+      <div class="font-semibold text-lg">Revidd</div>
+      <div class="text-sm text-slate-500">· Frontend Developer</div>
+    </div>
+    <div class="mt-2 text-slate-600">
+      Developed and maintained <strong>Spaces</strong>, a secure Video Knowledge Management Platform for enterprises, focusing on performance, scalability, and user experience.
+    </div>
+    <ul class="mt-3 list-inside list-disc text-slate-600 space-y-2">
+      <li>Developed and maintained key front-end features using React.js, Redux, and GraphQL, ensuring scalable state management and efficient data handling.</li>
+      <li>Implemented new UI features directly from Figma designs with Material UI and Tailwind CSS, delivering responsive, consistent interfaces across devices.</li>
+      <li>Wrote unit test cases with Jest and React Testing Library, increasing reliability and supporting maintainable codebases.</li>
+      <li>Collaborated with cross-functional teams (design, QA, backend) to resolve issues, refactor legacy code, and enhance performance.</li>
+      <li>Optimized rendering performance and reduced bundle sizes, improving load times and overall platform responsiveness.</li>
+      <li>Played a key role in ensuring accessibility and usability best practices, making the platform intuitive for enterprise users.</li>
+    </ul>
+  </div>
+</div>
+
           </div>
         </div>
       </section>
@@ -482,90 +398,87 @@
 
             <!-- Project card 3 -->
 <article class="project-card card overflow-hidden" data-aos="flip-left">
-              <a
-                href="https://arcadia-suite.com/"
-                target="_blank"
-                class="block"
-              >
-                <div
-                  class="h-44 bg-gradient-to-r from-sky-400 to-sky-600 flex items-center justify-center text-white font-semibold"
-                >
-                  Arcadia Suite
-                </div>
-              </a>
-              <div class="p-4">
-                <h3 class="font-semibold">Arcadia Suite</h3>
-                <p class="mt-2 text-sm text-slate-600">
-                  Energy analytics tool with charts and performance labeling for
-                  cooling systems.
-                </p>
-                <div
-                  class="mt-3 flex items-center gap-2 text-sm text-slate-500"
-                >
-                  <span class="px-2 py-1 rounded-full bg-sky-50 text-sky-600"
-                    >D3</span
-                  >
-                  <span class="px-2 py-1 rounded-full bg-sky-50 text-sky-600"
-                    >React</span
-                  >
-                  <a
-                    href="https://arcadia-suite.com/"
-                    target="_blank"
-                    class="ml-auto text-sky-600 font-medium"
-                    >View Live →</a
-                  >
-                </div>
-              </div>
-            </article>
+  <a href="https://arcadia-suite.com/" target="_blank" class="block">
+    <div class="h-44 bg-gradient-to-r from-sky-400 to-sky-600 flex items-center justify-center text-white font-semibold">
+      Arcadia Suite
+    </div>
+  </a>
+  <div class="p-4">
+    <h3 class="font-semibold">Arcadia Suite</h3>
+    <p class="mt-2 text-sm text-slate-600">
+      Energy analytics tool with charts and performance labeling for cooling systems.
+    </p>
+
+    <!-- Notice the data-id here -->
+    <button data-target="arcadia-desc"
+      class="toggle-btn mt-3 text-sky-600 text-sm font-medium focus:outline-none">
+      More Info ↓
+    </button>
+
+    <div id="arcadia-desc" class="project-description hidden mt-3 text-sm text-slate-600">
+      Arcadia Suite is an energy assessment software that uses advanced algorithms
+      to evaluate the performance of energy centers including district cooling
+      plants and on-site chilled water systems developed by the Gulf Organization
+      for Research and Development.
+      <br /><br />
+      Arcadia Suite measures energy center performance based on seasonal energy
+      efficiency ratio and cooling effectiveness. The tool offers an energy label
+      for each energy center, enabling easy comparison between facilities and
+      providing guidance for operational improvements and upgrades.
+      <br /><br />
+      Arcadia Suite brings numerous benefits by streamlining energy assessment,
+      providing valuable insights, and saving organizations time and resources in
+      optimizing energy performance. It has been used in projects handling
+      hundreds of thousands of tons of refrigeration capacity and also serves as
+      the core system for conducting energy assessment and verification necessary
+      for Arcadia certification — an independent validation system.
+    </div>
+
+    <div class="mt-3 flex items-center gap-2 text-sm text-slate-500">
+      <span class="px-2 py-1 rounded-full bg-sky-50 text-sky-600">D3</span>
+      <span class="px-2 py-1 rounded-full bg-sky-50 text-sky-600">React</span>
+      <a href="https://arcadia-suite.com/" target="_blank" class="ml-auto text-sky-600 font-medium">
+        View Live →
+      </a>
+    </div>
+  </div>
+</article>
           </div>
         </div>
       </section>
 
-      <!-- SKILLS -->
-  <section id="skills" class="py-12 px-4 bg-gradient-to-b from-white to-slate-50" data-aos="fade-up">
-  <div class="mx-auto container container-xl">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-2xl font-semibold">Skills</h2>
-      <p class="text-sm text-slate-500">Primary tech & tools</p>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
-
-      <!-- React -->
-      <div class="card p-6 text-center bg-white shadow hover:shadow-lg transition rounded-xl">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" 
-             alt="React" class="mx-auto h-12 w-12">
-        <div class="font-semibold mt-3">React.js</div>
-        <p class="text-xs text-slate-500 mt-1">Hooks, Context, Redux</p>
-      </div>
-
-      <!-- Next.js -->
-      <div class="card p-6 text-center bg-white shadow hover:shadow-lg transition rounded-xl">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" 
-             alt="Next.js" class="mx-auto h-12 w-12">
-        <div class="font-semibold mt-3">Next.js</div>
-        <p class="text-xs text-slate-500 mt-1">SSR, SSG</p>
-      </div>
-
-      <!-- JavaScript -->
-      <div class="card p-6 text-center bg-white shadow hover:shadow-lg transition rounded-xl">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" 
-             alt="JavaScript" class="mx-auto h-12 w-12">
-        <div class="font-semibold mt-3">JavaScript</div>
-        <p class="text-xs text-slate-500 mt-1">ES6+, DOM</p>
-      </div>
-
-      <!-- Tailwind CSS -->
-      <div class="card p-6 text-center bg-white shadow hover:shadow-lg transition rounded-xl">
-        <img src="https://cdn.simpleicons.org/tailwindcss" alt="Tailwind CSS" class="mx-auto h-12 w-12">
-
-        <div class="font-semibold mt-3">CSS & UI</div>
-        <p class="text-xs text-slate-500 mt-1">Tailwind, MUI</p>
-      </div>
-
-    </div>
-  </div>
-</section>
+   <!-- SKILLS -->
+      <section id="skills" class="py-12 px-4 bg-gradient-to-b from-white to-slate-50" data-aos="fade-up">
+        <div class="mx-auto container container-xl">
+          <h2 class="text-2xl font-semibold mb-6">Skills</h2>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Frontend -->
+            <div class="card p-6 text-center rounded-xl skill-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="mx-auto h-12 w-12"/>
+              <div class="font-semibold mt-3">Frontend</div>
+              <p class="text-xs text-slate-500 mt-1">React.js, Next.js, Redux</p>
+            </div>
+            <!-- Styling -->
+            <div class="card p-6 text-center rounded-xl skill-card">
+              <img src="https://cdn.simpleicons.org/tailwindcss" class="mx-auto h-12 w-12"/>
+              <div class="font-semibold mt-3">Styling</div>
+              <p class="text-xs text-slate-500 mt-1">Tailwind, MUI, Bootstrap</p>
+            </div>
+            <!-- Testing -->
+            <div class="card p-6 text-center rounded-xl skill-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" class="mx-auto h-12 w-12"/>
+              <div class="font-semibold mt-3">Testing</div>
+              <p class="text-xs text-slate-500 mt-1">Jest, React Testing Library</p>
+            </div>
+            <!-- Tools -->
+            <div class="card p-6 text-center rounded-xl skill-card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="mx-auto h-12 w-12"/>
+              <div class="font-semibold mt-3">Tools</div>
+              <p class="text-xs text-slate-500 mt-1">Git, GitHub, CI/CD</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
 
 
@@ -585,88 +498,35 @@
         </div>
       </section>
 
-      <!-- CONTACT -->
-    <section id="contact" class="py-12 px-4 bg-gradient-to-b from-white to-slate-50" data-aos="fade-up" data-aos-delay="100">
-
-        <div
-          class="mx-auto container container-xl grid gap-6 md:grid-cols-2 items-start"
-        >
+     <!-- CONTACT -->
+      <section id="contact" class="py-12 px-4 bg-gradient-to-b from-white to-slate-50" data-aos="fade-up">
+        <div class="mx-auto container container-xl grid gap-6 md:grid-cols-2">
           <div>
             <h2 class="text-2xl font-semibold">Contact Me</h2>
-            <p class="mt-2 text-slate-600">
-              Open to full-time roles. Prefer frontend engineering, performance
-              & platform teams. Reach out for detailed discussions.
-            </p>
-
+            <p class="mt-2 text-slate-600">Open to <strong>Frontend Developer</strong> roles · Remote / Hybrid opportunities welcome.</p>
             <div class="mt-6 space-y-4">
-              <div class="card p-4">
-                <div class="text-sm text-slate-500">Location</div>
-                <div class="font-medium">Visakhapatnam, India</div>
-              </div>
-
-              <div class="card p-4">
-                <div class="text-sm text-slate-500">Phone</div>
-                <div class="font-medium">+91-8074715667</div>
-              </div>
-
-              <div class="card p-4">
-                <div class="text-sm text-slate-500">Email</div>
-                <div class="font-medium">saibhanu301@gmail.com</div>
-              </div>
-
+              <div class="card p-4"><div class="text-sm text-slate-500">Location</div><div class="font-medium">Visakhapatnam, India</div></div>
+              <div class="card p-4"><div class="text-sm text-slate-500">Phone</div><div class="font-medium">+91-8074715667</div></div>
+              <div class="card p-4"><div class="text-sm text-slate-500">Email</div><div class="font-medium">saibhanu301@gmail.com</div></div>
               <div class="flex gap-3">
-                <a
-                  href="https://www.linkedin.com/in/bhanu-mathurthi"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200"
-                  >LinkedIn</a
-                >
-                <a
-                  href="https://github.com/BhanuMathurthi"
-                  target="_blank"
-                  class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200"
-                  >GitHub</a
-                >
+                <a href="https://www.linkedin.com/in/bhanu-mathurthi" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-sky-600 text-white">Connect on LinkedIn</a>
+                <a href="https://github.com/BhanuMathurthi" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200">GitHub</a>
               </div>
             </div>
           </div>
-
           <div>
             <form id="contactForm" class="space-y-4 card p-4 md:p-6">
-              <label class="text-sm font-medium"
-                >Name
-                <input
-                  name="name"
-                  required
-                  class="mt-2 w-full p-3 border border-slate-200 rounded-md"
-                  placeholder="Your name"
-              /></label>
-              <label class="text-sm font-medium"
-                >Email
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  class="mt-2 w-full p-3 border border-slate-200 rounded-md"
-                  placeholder="you@example.com"
-              /></label>
-              <label class="text-sm font-medium"
-                >Message
-                <textarea
-                  name="message"
-                  rows="5"
-                  required
-                  class="mt-2 w-full p-3 border border-slate-200 rounded-md"
-                  placeholder="How can I help?"
-                ></textarea>
+              <label class="text-sm font-medium">Name
+                <input name="name" required class="mt-2 w-full p-3 border border-slate-200 rounded-md" placeholder="Your name"/>
+              </label>
+              <label class="text-sm font-medium">Email
+                <input name="email" type="email" required class="mt-2 w-full p-3 border border-slate-200 rounded-md" placeholder="you@example.com"/>
+              </label>
+              <label class="text-sm font-medium">Message
+                <textarea name="message" rows="5" required class="mt-2 w-full p-3 border border-slate-200 rounded-md" placeholder="How can I help?"></textarea>
               </label>
               <div class="flex items-center gap-3">
-                <button
-                  type="submit"
-                  class="px-4 py-2 rounded-md bg-sky-600 text-white"
-                >
-                  Send message
-                </button>
+                <button type="submit" class="px-4 py-2 rounded-md bg-sky-600 text-white">Send Message</button>
                 <div id="formMsg" class="text-sm text-slate-500"></div>
               </div>
             </form>
@@ -675,89 +535,79 @@
       </section>
 
       <!-- FOOTER -->
-      <footer class="mt-12 px-4 py-8 border-t border-slate-100">
-        <div
-          class="mx-auto container container-xl text-center text-sm text-slate-500"
-        >
-          © <span id="year"></span> Sai Bhanu Mathurthi — Built with care •
-          <a href="#contact" class="text-sky-600">Contact</a>
+     <footer class="mt-12 px-4 py-8 border-t border-slate-100">
+        <div class="mx-auto container container-xl text-center text-sm text-slate-500">
+          © <span id="year"></span> Sai Bhanu Mathurthi — Built with care • <a href="#contact" class="text-sky-600">Contact</a>
         </div>
       </footer>
     </main>
 
-    <script>
-      // set current year
+   <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileNav = document.querySelector("aside.mobile-slide").parentElement;
+        const aside = document.querySelector("aside.mobile-slide");
+        const closeMobile = document.getElementById("close-mobile");
+        const overlay = document.getElementById("overlay");
+
+        function openNav() {
+          mobileNav.classList.remove("hidden");
+          aside.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+        function closeNav() {
+          aside.classList.remove("open");
+          setTimeout(() => mobileNav.classList.add("hidden"), 300);
+          document.body.style.overflow = "auto";
+        }
+        menuBtn?.addEventListener("click", openNav);
+        closeMobile?.addEventListener("click", closeNav);
+        overlay?.addEventListener("click", closeNav);
+      });
+
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // mobile nav logic
-      const menuBtn = document.getElementById("menu-btn");
-      const mobileNav = document.getElementById("mobileNav");
-      const closeMobile = document.getElementById("close-mobile");
-      const overlay = document.getElementById("overlay");
-
-      function openNav() {
-        mobileNav.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
-      }
-      function closeNav() {
-        mobileNav.classList.add("hidden");
-        document.body.style.overflow = "auto";
-      }
-
-      menuBtn?.addEventListener("click", openNav);
-      closeMobile?.addEventListener("click", closeNav);
-      overlay?.addEventListener("click", closeNav);
-
-      // header shadow on scroll
-      const header = document.querySelector("header");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 8) header.classList.add("scrolled");
-        else header.classList.remove("scrolled");
+      new Typed('#typed-text', {
+        strings: ['Frontend Developer', 'React & Next.js Specialist', 'Performance Engineer'],
+        typeSpeed: 50,
+        backSpeed: 30,
+        loop: true
       });
 
-      // simple client-side form handler (example) — replace action with Formspree or server endpoint
-      const form = document.getElementById("contactForm");
-      const formMsg = document.getElementById("formMsg");
-      form?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const data = new FormData(form);
-        // basic validation & feedback
-        formMsg.textContent = "Sending...";
-        // demo only: simulate success
-        setTimeout(() => {
-          formMsg.textContent = "Message sent — I will reply soon.";
-          form.reset();
-        }, 800);
-      });
-
-      // smooth scrolling for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", function (e) {
-          const href = this.getAttribute("href");
-          if (!href.startsWith("#")) return;
-          const el = document.querySelector(href);
-          if (el) {
-            e.preventDefault();
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-            closeNav();
-          }
-        });
-      });
+      AOS.init({ duration: 800, once: true });
     </script>
+
+
+  <script>
+  // set current year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // header shadow on scroll
+  const header = document.querySelector("header");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 8) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  });
+
+  // smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (!href.startsWith("#")) return;
+      const el = document.querySelector(href);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+</script>
+
 
 
 <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    new Typed('#typed-text', {
-      strings: ['Frontend Developer', 'React Expert', 'Performance Engineer'],
-      typeSpeed: 50,
-      backSpeed: 30,
-      loop: true
-    });
-  </script>
  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
   AOS.init({
@@ -766,10 +616,43 @@
   });
 </script>
 
+<script>
+  document.querySelectorAll(".toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      // Get the target ID from data-target attribute
+      const targetId = this.getAttribute("data-target");
+      const target = document.getElementById(targetId);
+
+      // Hide all other descriptions first
+      document.querySelectorAll(".project-description").forEach((desc) => {
+        if (desc.id !== targetId) {
+          desc.classList.add("hidden");
+        }
+      });
+
+      // Toggle only the clicked project's description
+      target.classList.toggle("hidden");
+
+      // Reset other button texts
+      document.querySelectorAll(".toggle-btn").forEach((b) => {
+        if (b !== this) b.textContent = "More Info ↓";
+      });
+
+      // Change text for clicked button
+      this.textContent = target.classList.contains("hidden")
+        ? "More Info ↓"
+        : "Less Info ↑";
+    });
+  });
+</script>
+
+
+
+
 <!-- WhatsApp Floating Button -->
 <a href="https://wa.me/918074715667" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 p-3 rounded-full shadow-lg transition">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="h-6 w-6">
-</a>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="h-6 w-6">
+    </a>
 
   </body>
 </html>
